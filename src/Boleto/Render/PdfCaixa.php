@@ -163,7 +163,9 @@ class PdfCaixa extends AbstractPdf implements PdfContract
     {
         //primeira linha
         $this->Ln(8);
-        $this->Image($this->boleto[$i]->getLogoBanco(), 20, ($this->GetY()), 20);
+        if ($this->boleto[$i]->getLogoBanco()) {
+            $this->Image($this->boleto[$i]->getLogoBanco(), 20, ($this->GetY()), 20);
+        }
         $this->Cell(29, 6, '', 'TLR');
 
         $this->SetFont('', 'B', 13);
@@ -319,7 +321,9 @@ class PdfCaixa extends AbstractPdf implements PdfContract
      */
     protected function Bottom($i)
     {
-        $this->Image($this->boleto[$i]->getLogoBanco(), 20, ($this->GetY()), 20);
+        if ($this->boleto[$i]->getLogoBanco()) {
+            $this->Image($this->boleto[$i]->getLogoBanco(), 20, ($this->GetY()), 20);
+        }
         $this->Cell(29, 6, '', 'B');
         $this->SetFont($this->PadraoFont, 'B', 13);
         $this->Cell(15, 6, $this->boleto[$i]->getCodigoBancoComDv(), 'LBR', 0, 'C');

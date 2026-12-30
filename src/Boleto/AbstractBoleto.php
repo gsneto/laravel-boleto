@@ -1591,7 +1591,9 @@ abstract class AbstractBoleto implements BoletoContract
      */
     public function getLogo()
     {
-        return $this->logo ?: 'https://dummyimage.com/300x70/f5/0.png&text=Sem+Logo';
+        // Sem logo configurado, nenhum placeholder externo é usado: a
+        // renderização simplesmente omite a imagem da empresa.
+        return $this->logo ?: '';
     }
 
     /**
@@ -1601,6 +1603,10 @@ abstract class AbstractBoleto implements BoletoContract
      */
     public function getLogoBase64()
     {
+        if (! $this->getLogo()) {
+            return '';
+        }
+
         return 'data:image/' . pathinfo($this->getLogo(), PATHINFO_EXTENSION) .
             ';base64,' . base64_encode(file_get_contents($this->getLogo()));
     }
@@ -1612,7 +1618,7 @@ abstract class AbstractBoleto implements BoletoContract
      */
     public function getLogoBanco()
     {
-        return realpath(__DIR__ . '/../../logos/' . $this->getCodigoBanco() . '.png');
+        return realpath(__DIR__ . '/../../logos/' . $this->getCodigoBanco() . '.png') ?: '';
     }
 
     /**
@@ -1689,6 +1695,10 @@ abstract class AbstractBoleto implements BoletoContract
      */
     public function getLogoBancoBase64()
     {
+        if (! $this->getLogoBanco()) {
+            return '';
+        }
+
         return 'data:image/' . pathinfo($this->getLogoBanco(), PATHINFO_EXTENSION) . ';base64,' . base64_encode(file_get_contents($this->getLogoBanco()));
     }
 
